@@ -10,12 +10,40 @@ from .source_reextractions import _git_bytes, byte_hash
 PLAIN_USAGE = 'p0-locked-math-frame'
 COMPONENT_USAGE = 'p0-etale-frame-component'
 SYMBOL_USAGE = 'p0-locked-math-symbol'
-USAGES = {'plain': PLAIN_USAGE, 'component': COMPONENT_USAGE}
+REFERENCE_USAGE = 'cohomology-protected-reference'
+USAGES = {'plain': PLAIN_USAGE, 'component': COMPONENT_USAGE, 'reference': REFERENCE_USAGE}
+# Only these two complete, chapter-bound arrows use a v4 prefix and a locked key.
+REFERENCES = {
+    'Lemma ': 'lemma-cech-cohomology',
+    'Remark ': 'remark-cup-product',
+}
+
+
 ITALIC_LITERALS = frozenset({'a final object', 'Locally ringed spaces', 'Ringed spaces'})
 SECTION = 'p0_locked_math_frames'
 ETALE_LITERAL = r" is \'etale"
 ETALE_SEPARATOR = r"\'e"
 ETALE_COMPONENTS = [' is ', 'tale']
+
+
+def reference_parts(value, *, original=False):
+    from .math_text import plain_text
+    for prefix, label in REFERENCES.items():
+        suffix = r'\ref{' + label + '}'
+        if isinstance(value, str) and value.endswith(suffix):
+            leaf = value[:-len(suffix)]
+            if (leaf == prefix if original else plain_text(leaf)):
+                return leaf, suffix, label
+    return None
+
+
+def reference_metadata(source, node):
+    prefix, token, label = reference_parts(node['value'], original=True)
+    start = len(source[:node['parameter_start']].encode())
+    end = len(source[:node['parameter_end']].encode())
+    return dict(parameter_source=node['value'], parameter_byte_span=dict(start=start, end=end),
+                reference_source=token, reference_command='ref', reference_label=label,
+                reference_byte_span=dict(start=start + len(prefix.encode()), end=end))
 
 
 def policy_chapters(text):
@@ -51,6 +79,9 @@ def natural_rules(chapters):
                         p0_chapter=chapter)
             if kind == 'component':
                 rule.update(slot_schema_version=3, components=ETALE_COMPONENTS, separator=ETALE_SEPARATOR)
+            if kind == 'reference':
+                prefix, token, _ = reference_parts(literal, original=True)
+                rule.update(slot_schema_version=4, prefix=prefix, reference=token)
             rules[f'p0-frame-{chapter}-{n:02d}'] = rule
     return rules
 
@@ -114,6 +145,8 @@ def usage(source, stream, index, kind):
     value = node['value']
     if resolved == 'plain':
         valid = plain_text(value)
+    elif resolved == 'reference':
+        valid = node['command'] == 'text' and reference_parts(value) is not None
     elif resolved == 'component':
         leaves = value.split(ETALE_SEPARATOR)
         valid = (node['command'] == 'text' and len(leaves) == 2

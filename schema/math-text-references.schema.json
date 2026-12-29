@@ -586,6 +586,518 @@
                   }
                 }
               }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "slot_id",
+                "source",
+                "command",
+                "policy_entry",
+                "slot_byte_span",
+                "boundary_placeholders",
+                "classification_witness",
+                "parameter_reference"
+              ],
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^math/[0-9]{4}/text/[0-9]{4}$"
+                },
+                "source": {
+                  "const": "Lemma "
+                },
+                "command": {
+                  "const": "text"
+                },
+                "policy_entry": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "slot_byte_span": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "properties": {
+                    "start": {
+                      "type": "integer"
+                    },
+                    "end": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "boundary_placeholders": {
+                  "type": "array",
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^MATHSEG_[0-9]{4}$"
+                  }
+                },
+                "classification_witness": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "usage",
+                    "usage_source",
+                    "source_label",
+                    "policy_hash",
+                    "anchor"
+                  ],
+                  "properties": {
+                    "usage": {
+                      "const": "cohomology-protected-reference"
+                    },
+                    "usage_source": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "before",
+                        "after",
+                        "environments"
+                      ],
+                      "properties": {
+                        "before": {
+                          "type": "string"
+                        },
+                        "after": {
+                          "type": "string"
+                        },
+                        "environments": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "source_label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "policy_hash": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "anchor": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_commit",
+                        "file",
+                        "owner_tag",
+                        "owner_label",
+                        "kind",
+                        "ordinal",
+                        "matches"
+                      ],
+                      "properties": {
+                        "source_commit": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "owner_tag": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "owner_label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kind": {
+                          "enum": [
+                            "section",
+                            "lemma",
+                            "proof"
+                          ]
+                        },
+                        "ordinal": {
+                          "type": "integer"
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "container_byte_span",
+                              "container_hash",
+                              "command_byte_span",
+                              "command_hash"
+                            ],
+                            "properties": {
+                              "container_byte_span": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "start",
+                                  "end"
+                                ],
+                                "properties": {
+                                  "start": {
+                                    "type": "integer"
+                                  },
+                                  "end": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "container_hash": {
+                                "type": "string",
+                                "pattern": "^sha256:[0-9a-f]{64}$"
+                              },
+                              "command_byte_span": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "start",
+                                  "end"
+                                ],
+                                "properties": {
+                                  "start": {
+                                    "type": "integer"
+                                  },
+                                  "end": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "command_hash": {
+                                "type": "string",
+                                "pattern": "^sha256:[0-9a-f]{64}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "parameter_reference": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "parameter_source",
+                    "parameter_byte_span",
+                    "reference_source",
+                    "reference_byte_span",
+                    "reference_command",
+                    "reference_label"
+                  ],
+                  "properties": {
+                    "parameter_source": {
+                      "const": "Lemma \\ref{lemma-cech-cohomology}"
+                    },
+                    "parameter_byte_span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer"
+                        },
+                        "end": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "reference_source": {
+                      "const": "\\ref{lemma-cech-cohomology}"
+                    },
+                    "reference_byte_span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer"
+                        },
+                        "end": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "reference_command": {
+                      "const": "ref"
+                    },
+                    "reference_label": {
+                      "const": "lemma-cech-cohomology"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "slot_id",
+                "source",
+                "command",
+                "policy_entry",
+                "slot_byte_span",
+                "boundary_placeholders",
+                "classification_witness",
+                "parameter_reference"
+              ],
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^math/[0-9]{4}/text/[0-9]{4}$"
+                },
+                "source": {
+                  "const": "Remark "
+                },
+                "command": {
+                  "const": "text"
+                },
+                "policy_entry": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "slot_byte_span": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "properties": {
+                    "start": {
+                      "type": "integer"
+                    },
+                    "end": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "boundary_placeholders": {
+                  "type": "array",
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^MATHSEG_[0-9]{4}$"
+                  }
+                },
+                "classification_witness": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "usage",
+                    "usage_source",
+                    "source_label",
+                    "policy_hash",
+                    "anchor"
+                  ],
+                  "properties": {
+                    "usage": {
+                      "const": "cohomology-protected-reference"
+                    },
+                    "usage_source": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "before",
+                        "after",
+                        "environments"
+                      ],
+                      "properties": {
+                        "before": {
+                          "type": "string"
+                        },
+                        "after": {
+                          "type": "string"
+                        },
+                        "environments": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "source_label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "policy_hash": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "anchor": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_commit",
+                        "file",
+                        "owner_tag",
+                        "owner_label",
+                        "kind",
+                        "ordinal",
+                        "matches"
+                      ],
+                      "properties": {
+                        "source_commit": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "owner_tag": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "owner_label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kind": {
+                          "enum": [
+                            "section",
+                            "lemma",
+                            "proof"
+                          ]
+                        },
+                        "ordinal": {
+                          "type": "integer"
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "container_byte_span",
+                              "container_hash",
+                              "command_byte_span",
+                              "command_hash"
+                            ],
+                            "properties": {
+                              "container_byte_span": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "start",
+                                  "end"
+                                ],
+                                "properties": {
+                                  "start": {
+                                    "type": "integer"
+                                  },
+                                  "end": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "container_hash": {
+                                "type": "string",
+                                "pattern": "^sha256:[0-9a-f]{64}$"
+                              },
+                              "command_byte_span": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "start",
+                                  "end"
+                                ],
+                                "properties": {
+                                  "start": {
+                                    "type": "integer"
+                                  },
+                                  "end": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "command_hash": {
+                                "type": "string",
+                                "pattern": "^sha256:[0-9a-f]{64}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "parameter_reference": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "parameter_source",
+                    "parameter_byte_span",
+                    "reference_source",
+                    "reference_byte_span",
+                    "reference_command",
+                    "reference_label"
+                  ],
+                  "properties": {
+                    "parameter_source": {
+                      "const": "Remark \\ref{remark-cup-product}"
+                    },
+                    "parameter_byte_span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer"
+                        },
+                        "end": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "reference_source": {
+                      "const": "\\ref{remark-cup-product}"
+                    },
+                    "reference_byte_span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer"
+                        },
+                        "end": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "reference_command": {
+                      "const": "ref"
+                    },
+                    "reference_label": {
+                      "const": "remark-cup-product"
+                    }
+                  }
+                }
+              }
             }
           ]
         }

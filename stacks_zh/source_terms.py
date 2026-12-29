@@ -51,6 +51,14 @@ def _qualified_declaration_parts(body: str, unit: dict[str, Any]) -> list[str] |
              ['morphism', 'groupoids in functors']),
             (r'presentation of ' + math + r' by ' + math, ['presentation']),
         ]
+        if unit.get('chapter') == 'cohomology':
+            # Both ends of the ordinal declaration are complete inline math
+            # parameters. Do not reclassify a detached suffix or a bare noun.
+            frames.extend([
+                (math + r'th cohomology group of the abelian sheaf ' + math,
+                 ['cohomology group', 'abelian sheaf']),
+                (math + r'th cohomology group of ' + math, ['cohomology group']),
+            ])
         for frame, cores in frames:
             if not re.fullmatch(frame, text):
                 continue
@@ -77,6 +85,14 @@ def _qualified_declaration_parts(body: str, unit: dict[str, Any]) -> list[str] |
                           r'<(GROUPCLOSE_\2)>ech (complex|cohomology groups)', text)
     if accent and [unit['placeholders'].get(accent[i]) for i in (1, 3, 4)] == ['{', r'\v C', '}']:
         return [accent[5]]
+    if unit.get('chapter') == 'cohomology':
+        qualified = re.fullmatch(
+            r'(?:(alternating|ordered) )?<(GROUPOPEN_([0-9]{4}))><(ACCENT_[0-9]{4})>'
+            r'<(GROUPCLOSE_\3)>ech (complex|hypercohomology)', text)
+        if (qualified and bool(qualified[1]) == (qualified[6] == 'complex')
+                and [unit['placeholders'].get(qualified[i]) for i in (2, 4, 5)]
+                == ['{', r'\v C', '}']):
+            return [qualified[1], qualified[6]] if qualified[1] else [qualified[6]]
     zeroth = re.fullmatch(r'zeroth <(GROUPOPEN_([0-9]{4}))><(ACCENT_[0-9]{4})>'
                          r'<(GROUPCLOSE_\2)>ech cohomology group', text)
     if zeroth and [unit['placeholders'].get(zeroth[i]) for i in (1, 3, 4)] == ['{', r'\v C', '}']:
