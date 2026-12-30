@@ -1,0 +1,222 @@
+{
+  "source_commit": "a04446e57ec1fbc252a871afcec7752fb2807b14",
+  "chapter_hash": "sha256:fa9747d0082afbf8b09244dcc6c260f8a122e5e3b4a3c69e2273506d76e18a42",
+  "selectors": [
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-h1-invertible",
+      "owner_tag": "09NU",
+      "parent_tag": "09NT"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 2,
+      "owner_label": "cohomology-section-cech-functor",
+      "owner_tag": "01EH",
+      "parent_tag": "01EH"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-homology-complex",
+      "owner_tag": "01EM",
+      "parent_tag": "01EH"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "lemma",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-before-Leray",
+      "owner_tag": "01EZ",
+      "parent_tag": "01EY"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "remark",
+      "ordinal": 1,
+      "owner_label": "cohomology-remark-elucidate-lemma",
+      "owner_tag": "01F0",
+      "parent_tag": "01EY"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 1,
+      "owner_label": "cohomology-section-refinements-cech",
+      "owner_tag": "09UY",
+      "parent_tag": "09UY"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-cohomology-of-closed",
+      "owner_tag": "09V3",
+      "parent_tag": "09V0"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 1,
+      "owner_label": "cohomology-section-cohomology-support",
+      "owner_tag": "0A39",
+      "parent_tag": "0A39"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 1,
+      "owner_label": "cohomology-section-alternating-cech",
+      "owner_tag": "01FG",
+      "parent_tag": "01FG"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 3,
+      "owner_label": "cohomology-section-alternating-cech",
+      "owner_tag": "01FG",
+      "parent_tag": "01FG"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "remark",
+      "ordinal": 1,
+      "owner_label": "cohomology-remark-compared-ordered-complexes",
+      "owner_tag": "01FL",
+      "parent_tag": "01FG"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-alternating-usual",
+      "owner_tag": "01FM",
+      "parent_tag": "01FG"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 2,
+      "owner_label": "cohomology-lemma-alternating-cech-trivial",
+      "owner_tag": "0G6T",
+      "parent_tag": "01FG"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-covering-resolution",
+      "owner_tag": "02FU",
+      "parent_tag": "02FR"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 2,
+      "owner_label": "cohomology-section-cech-cohomology-of-complexes",
+      "owner_tag": "01FP",
+      "parent_tag": "01FP"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 1,
+      "owner_label": "cohomology-section-unbounded",
+      "owner_tag": "079V",
+      "parent_tag": "079V"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "lemma",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-spectral-sequence-filtered-object",
+      "owner_tag": "0BKK",
+      "parent_tag": "0FLJ"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-spectral-sequence-filtered-object",
+      "owner_tag": "0BKK",
+      "parent_tag": "0FLJ"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "remark",
+      "ordinal": 1,
+      "owner_label": "cohomology-remark-spectral-sequence-filtered-object",
+      "owner_tag": "0BKL",
+      "parent_tag": "0FLJ"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "lemma",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-relative-spectral-sequence-filtered-object",
+      "owner_tag": "0FLL",
+      "parent_tag": "0FLJ"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "lemma",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-cup-compatible-with-naive",
+      "owner_tag": "0FP3",
+      "parent_tag": "0FKU"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 1,
+      "owner_label": "cohomology-section-cohomology-support-bis",
+      "owner_tag": "0G6Y",
+      "parent_tag": "0G6Y"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "remark",
+      "ordinal": 1,
+      "owner_label": "cohomology-remark-uniqueness",
+      "owner_tag": "0D69",
+      "parent_tag": "0D65"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-solution-in-finite-case",
+      "owner_tag": "0D6A",
+      "parent_tag": "0D65"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "proof",
+      "ordinal": 1,
+      "owner_label": "cohomology-theorem-glueing-bbd-general",
+      "owner_tag": "0D6C",
+      "parent_tag": "0D65"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "lemma",
+      "ordinal": 1,
+      "owner_label": "cohomology-lemma-perfect-max-open-coh-loc-free",
+      "owner_tag": "0GT1",
+      "parent_tag": "08CL"
+    },
+    {
+      "file": "cohomology.tex",
+      "kind": "prose_block",
+      "ordinal": 2,
+      "owner_label": "cohomology-section-eta",
+      "owner_tag": "0GT2",
+      "parent_tag": "0GT2"
+    }
+  ]
+}

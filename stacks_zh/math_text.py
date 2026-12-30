@@ -646,7 +646,7 @@ def find_slots(source: str, rules: dict[str, dict[str, Any]], *, p0_chapter=None
             if node['value'] != rule['literal'] or node['command'] != rule['command']:
                 continue
             if 'p0_chapter' in rule and (rule['p0_chapter'] != p0_chapter or not p0_frames.source_match(
-                    source, index, node, p0_chapter, 'component' if rule.get('slot_schema_version') == 3 else 'plain')):
+                    source, index, node, p0_chapter, {3: 'component', 4: 'reference'}.get(rule.get('slot_schema_version'), 'plain'))):
                 continue
             witness = usage(source, stream, index, rule['usage'])
             if witness is not None and (rule.get('slot_schema_version') in {3,4,5} or plain_text(node['value'])):
@@ -660,7 +660,9 @@ def find_slots(source: str, rules: dict[str, dict[str, Any]], *, p0_chapter=None
             elif witness is not None and rule.get('slot_schema_version') == 4:
                 accepted.append({**node, 'parameter_end': node['parameter_start'] + len(rule['prefix']),
                     'value': rule['prefix'], 'policy_entry': key, 'usage': rule['usage'],
-                    'usage_source': witness, 'parameter_reference': sites.reference_metadata(source, node)})
+                    'usage_source': witness, 'parameter_reference': (
+                        p0_frames if rule['usage'] == p0_frames.REFERENCE_USAGE else sites
+                    ).reference_metadata(source, node)})
             elif witness is not None and rule.get('slot_schema_version') == 3:
                 start = node['parameter_start']
                 for ordinal,leaf in enumerate(rule['components'],1):
@@ -848,7 +850,7 @@ def validate_regions(unit: dict[str, Any]) -> list[str]:
                             raise ValueError('math text witness command span is outside its real container')
                     if witness['usage'] in p0_frames.USAGES.values() and not p0_frames.source_match(
                             source, node_index, node, unit['chapter'],
-                            'component' if witness['usage'] == p0_frames.COMPONENT_USAGE else 'plain'):
+                            next(k for k, v in p0_frames.USAGES.items() if v == witness['usage'])):
                         raise ValueError('P0 math text does not match its complete original locked frame')
                     actual = usage(source, stream, node_index, witness['usage'])
                     if actual is None or actual != witness['usage_source']:
@@ -907,9 +909,16 @@ def validate_translation(unit: dict[str, Any], translation: str) -> list[str]:
                     separator = (internal['separator'] if internal else
                                  first['parameter_components']['separator'] if component else None)
                     split = internal_refs.split_parameter(node.get('value', ''), separator) if internal else None
+                    if reference:
+                        if first['classification_witness']['usage'] == p0_frames.REFERENCE_USAGE:
+                            parts = p0_frames.reference_parts(node.get('value'))
+                            reference_leaf = (parts[0] if parts and parts[1] ==
+                                              first['parameter_reference']['reference_source'] else None)
+                        else:
+                            reference_leaf = sites.reference_prefix(node.get('value'))
                     leaves = ([split[0], split[2]] if internal and split is not None else [] if internal else
                               node.get('value','').split(separator) if component else
-                              [sites.reference_prefix(node.get('value'))] if reference else [node.get('value','')])
+                              [reference_leaf] if reference else [node.get('value','')])
                     if (node.get('command') != first['command'] or len(leaves) != len(slots)
                             or any(not plain_text(leaf) and not (source == region['source']
                                  and etale.source_leaf(slots[ordinal]))
@@ -966,7 +975,13 @@ def _slot_node(source, stream, slot, version):
             raise ValueError('internal-reference leaf differs from its complete original parameter')
     elif reference:
         start = span['start']
-        if (version != 4 or component or node['value'] != sites.REFERENCE_LITERAL
+        if slot['classification_witness']['usage'] == p0_frames.REFERENCE_USAGE:
+            parts = p0_frames.reference_parts(node['value'], original=True)
+            if (version != 4 or component or not parts or slot['source'] != parts[0]
+                    or reference != p0_frames.reference_metadata(source, node)
+                    or slot['slot_byte_span'] != dict(start=start, end=start+len(parts[0].encode()))):
+                raise ValueError('chapter reference does not match its locked parent')
+        elif (version != 4 or component or node['value'] != sites.REFERENCE_LITERAL
                 or slot['source'] != sites.REFERENCE_PREFIX
                 or slot['classification_witness']['usage'] != sites.REFERENCE_USAGE
                 or reference != sites.reference_metadata(source, node)

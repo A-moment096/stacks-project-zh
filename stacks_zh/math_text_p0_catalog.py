@@ -3,6 +3,7 @@
 SOURCE_COMMIT = 'a04446e57ec1fbc252a871afcec7752fb2807b14'
 
 SOURCE_HASHES = {
+    'cohomology': 'sha256:fa9747d0082afbf8b09244dcc6c260f8a122e5e3b4a3c69e2273506d76e18a42',
     'properties': 'sha256:52f3785b3ef80828fe135a8ce92ade6f68ebff0e13310ed91c88f95c03fdc2f0',
     'morphisms': 'sha256:3350fd2c4e3abc78a4ae3bcdb32694c70a5765e500c308c7ea7d239f5a3e3b69',
     'sheaves': 'sha256:ac4f9edc7db85e66329806ec9ea42816187a469772844baea663e1c9a9f00b38',
@@ -16,6 +17,169 @@ SOURCE_HASHES = {
 }
 
 SOURCE_FRAMES = {
+    'cohomology': {
+        'sha256:031d5c0e21ef5c3031c3d19e9ce636243bcb18340a617c0d6b5396e63fb8e9d7': {
+            33: ('plain', 'text', ' with ', 'cohomology-theorem-glueing-bbd-general'),
+        },
+        'sha256:032cbff2836d64eafa195bc8041365d18cd5687fe4078c6489e09f4a19bedfb7': {
+            68: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+            103: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+            157: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+        },
+        'sha256:0b33c7e91030317c257aa68825d02cf57de0dac7ca1a59b1df104be7eeb65f11': {
+            43: ('plain', 'text', ' with ', 'cohomology-remark-uniqueness'),
+        },
+        'sha256:115661c51b08c51219911a8286482bc320787451e6108923b7e5983cc0815479': {
+            4: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+        },
+        'sha256:11d1aa437e1d25e40b7a3b4a5887a19cd7ed364e07e997b54e54eea760e20abb': {
+            33: ('symbol', 'text', 'sign', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:12473dc5852033b90f5178e03ca07a044e7d4ab5c1a8a8417c10647ca38f9520': {
+            31: ('plain', 'text', ' for some ', 'cohomology-section-alternating-cech'),
+            37: ('symbol', 'text', 'sgn', 'cohomology-section-alternating-cech'),
+        },
+        'sha256:15f814d0a5d5df4ea8e3ab878c63265d6d6be2236da938313aee112db09fc13a': {
+            3: ('plain', 'text', 'invertible sheaves on ', 'cohomology-lemma-h1-invertible'),
+            27: ('plain', 'text', '-torsors', 'cohomology-lemma-h1-invertible'),
+        },
+        'sha256:1738751b33a1fcf124fc9fd678763378a33c420b522c9152b501530939c72553': {
+            1: ('symbol', 'text', 'gr', 'cohomology-remark-spectral-sequence-filtered-object'),
+        },
+        'sha256:23e127888fafecc4f843dfdb5346cae7f4ada4a78c32f006e9139e90fca2a0ec': {
+            12: ('plain', 'text', '-torsion free ', 'cohomology-section-eta'),
+            19: ('plain', 'text', '-modules', 'cohomology-section-eta'),
+            28: ('plain', 'text', '-torsion free ', 'cohomology-section-eta'),
+            35: ('plain', 'text', '-modules', 'cohomology-section-eta'),
+        },
+        'sha256:2cb85b1e42e5def7c4ac5aec4e2a210abce4406d96f47b24c0d88234f92b77ad': {
+            39: ('reference', 'text', 'Lemma \\ref{lemma-cech-cohomology}', 'cohomology-section-refinements-cech'),
+        },
+        'sha256:3172dc77228bbc6c14d22da51fe52e8076cc61d76cecf9f0db56abeccfd579ba': {
+            4: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+        },
+        'sha256:33999e12d0db5526eacc42434562de975a5b051f77a2544902a1a1c10d4da7bf': {
+            9: ('plain', 'text', ' open', 'cohomology-section-unbounded'),
+        },
+        'sha256:360eb2aa6322752c1fc96a88cf32e296e6d4948d802eab1707f2fe3f83b163b4': {
+            63: ('plain', 'text', 'restriction', 'cohomology-lemma-before-Leray'),
+        },
+        'sha256:370ae3155c6c2002e9cd49cafe9bc55c26006033d04a50b05602a602151674c2': {
+            18: ('plain', 'text', ' if ', 'cohomology-lemma-alternating-cech-trivial'),
+            77: ('plain', 'text', ' if not', 'cohomology-lemma-alternating-cech-trivial'),
+        },
+        'sha256:52816913d98febd99b21428e4f075917bc30fb3be00d17e85f1f4fc7cad7f3bb': {
+            17: ('symbol', 'text', 'sign', 'cohomology-remark-compared-ordered-complexes'),
+        },
+        'sha256:54d75077f55b61a240bb0eed84eb9cdbbb98fe182c1f75fca6cc5ef8423baa95': {
+            14: ('symbol', 'text', 'sign', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:57a6eb29b0862aa7928382cadf0dce687ea4faf0e773920ad50ff800241cb6fe': {
+            42: ('plain', 'text', ' with ', 'cohomology-lemma-solution-in-finite-case'),
+        },
+        'sha256:5a20e3e95c2f3f9c364b8e956421adb5058eef2f1e7285169d6c939146eb1401': {
+            14: ('plain', 'text', 'is represented by', 'cohomology-remark-elucidate-lemma'),
+            37: ('plain', 'text', 'is represented by', 'cohomology-remark-elucidate-lemma'),
+            64: ('plain', 'text', 'is represented by', 'cohomology-remark-elucidate-lemma'),
+        },
+        'sha256:5b57fa12cee76f876bff7fab3aedae2ec98fe4b33bafa490f6f04ffa824cfeb4': {
+            43: ('plain', 'text', ' viewed as an ', 'cohomology-section-cohomology-support-bis'),
+            53: ('plain', 'text', '-module on ', 'cohomology-section-cohomology-support-bis'),
+        },
+        'sha256:5d9b2eace2f6dae87ef11fd09e7f7bf3ecae7d16643a4c97a5c14053154e75de': {
+            87: ('reference', 'text', 'Remark \\ref{remark-cup-product}', 'cohomology-lemma-cup-compatible-with-naive'),
+            127: ('plain', 'text', 'naive cup product', 'cohomology-lemma-cup-compatible-with-naive'),
+        },
+        'sha256:5fef808d707fee8f43175755bfe6f9294c88db0e5db3c5d7ef9c1ca20e1a90fb': {
+            35: ('symbol', 'text', 'sign', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:7f67afd69b6ec7705cf4ea91885e7cb9ab778bf7b42808b6093088aaf4d282a4': {
+            14: ('plain', 'text', 'with', 'cohomology-lemma-spectral-sequence-filtered-object'),
+        },
+        'sha256:855985832cd14d4d6eccb5abbb0d2155fa848385a4fb98614141d6c8fd9cf32e': {
+            17: ('plain', 'text', ' is a finite free ', 'cohomology-lemma-perfect-max-open-coh-loc-free'),
+            28: ('plain', 'text', '-module for all ', 'cohomology-lemma-perfect-max-open-coh-loc-free'),
+        },
+        'sha256:8a08f7ecf058c573a30b12840a84f922e1eaf9a6f4208ab5cf95d882692cf307': {
+            22: ('symbol', 'text', 'gr', 'cohomology-lemma-relative-spectral-sequence-filtered-object'),
+        },
+        'sha256:8f020c7da0990c4dd7de966a5f39fd6c27f152e0148e526380b7d8a8dc1ea4db': {
+            17: ('symbol', 'text', 'sign', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:9179fab743a58206a11a590830f7e517afa37f7d2e5d0bff6ecad9ca2e8e618b': {
+            36: ('plain', 'text', 'else.', 'cohomology-section-cech-functor'),
+        },
+        'sha256:950a41267eb8557db8aab94908546941a83c769d66dc5fbbc4da524c5beeed60': {
+            30: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+        },
+        'sha256:95f4fae583bc91bfcaf52803aa9982fbe3c56c21307d1240cf940839aaf89add': {
+            56: ('plain', 'text', 'else', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:9cb57d030e5e99453335b1a518a6ec84ed413e666c3d92cb215a867857c62204': {
+            36: ('plain', 'text', ' open', 'cohomology-lemma-cohomology-of-closed'),
+        },
+        'sha256:a93cc4f565370ec48b43ddb2546656398712cfbef1b82cf6e591b52f8dc2a782': {
+            36: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+            64: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+        },
+        'sha256:acd6e558a42575660de0503675f90fdd8a98348ca182389c03521a200ab84d96': {
+            28: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+        },
+        'sha256:bd69c7f47351b4d8be59484d9bcd8491965acc46fe2eb4a71ec11bef3119e739': {
+            14: ('plain', 'text', 'with', 'cohomology-remark-spectral-sequence-filtered-object'),
+        },
+        'sha256:c559ebd3ad57a83d65e1f4771346fdf85abc449b19c5a33ecccc034399466d64': {
+            52: ('plain', 'text', 'with', 'cohomology-section-cech-cohomology-of-complexes'),
+        },
+        'sha256:c56941ac3b240cfa760104b8f5b4bbb851b76a305ee465e088cd3c9662d59721': {
+            31: ('plain', 'text', ' with ', 'cohomology-lemma-solution-in-finite-case'),
+        },
+        'sha256:c6ab41ca5d2afc30ff1424a277895019de2e95700667602b5f06955b1129063e': {
+            1: ('symbol', 'text', 'sgn', 'cohomology-section-alternating-cech'),
+        },
+        'sha256:c8cc3bf7e305892919c2979e2b88e615c73611b392cb11234044823f2844d282': {
+            22: ('symbol', 'text', 'gr', 'cohomology-lemma-spectral-sequence-filtered-object'),
+        },
+        'sha256:cbe2af7db0134b10f00a1dca6b18fe70b5ff22d70d4965a9d435266df5e2d755': {
+            7: ('symbol', 'text', 'sign', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:cd12d87f18fc5241cc5ccb794c5f0f52528e1c0750a89b807e79ec1bca1817e9': {
+            36: ('plain', 'text', ' with ', 'cohomology-theorem-glueing-bbd-general'),
+        },
+        'sha256:d201b9686260a764e9dc44d294460359e8613090aea14e4a1d92efdce11b8db0': {
+            139: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+            174: ('symbol', 'text', 'fix', 'cohomology-lemma-homology-complex'),
+        },
+        'sha256:d82adc5e8608593d092d6fcd482b53c619482102b835825c46fccbbad8c2c750': {
+            22: ('plain', 'text', ' for some ', 'cohomology-theorem-glueing-bbd-general'),
+            44: ('plain', 'text', ' with ', 'cohomology-theorem-glueing-bbd-general'),
+            51: ('plain', 'text', ' and ', 'cohomology-theorem-glueing-bbd-general'),
+            63: ('plain', 'text', ' for some ', 'cohomology-theorem-glueing-bbd-general'),
+        },
+        'sha256:e1c6ab3ee44a5c9e7ff40daaa38254d413df6ebe9074fadbcb8d3ccecc3ebc03': {
+            54: ('plain', 'text', ' such that ', 'cohomology-section-alternating-cech'),
+            68: ('plain', 'text', ' if ', 'cohomology-section-alternating-cech'),
+            76: ('plain', 'text', ' for some ', 'cohomology-section-alternating-cech'),
+            82: ('plain', 'text', ' and ', 'cohomology-section-alternating-cech'),
+            123: ('plain', 'text', ' in any case.', 'cohomology-section-alternating-cech'),
+        },
+        'sha256:e8a2b214e3c99d385cf96bfd33cf0175a020b018778b1697ca62f10aca3fd4f4': {
+            63: ('plain', 'text', 'restriction', 'cohomology-lemma-before-Leray'),
+        },
+        'sha256:f0cab71b2b10d52089003701c7f2fa45d82bc0c57e2b127fb04127aa7e0f5f9d': {
+            9: ('symbol', 'text', 'fix', 'cohomology-lemma-covering-resolution'),
+        },
+        'sha256:f92d49ef3ee9233efe50205aa2889d975365d50c5c99d8e8c6d98c67f0a81b05': {
+            45: ('plain', 'text', 'if', 'cohomology-lemma-alternating-usual'),
+        },
+        'sha256:f9ce4c49dbe33898e423a7a2cc541210677a6293657eace1fd9bb54e130ff4a9': {
+            30: ('plain', 'text', ' viewed as a sheaf on ', 'cohomology-section-cohomology-support'),
+        },
+        'sha256:fd3b694a03f09bb9b8dde5f49386ab9fca95be2a752e3954d4888d295af1831c': {
+            4: ('plain', 'text', 'cochains of degree ', 'cohomology-lemma-alternating-cech-trivial'),
+            9: ('plain', 'text', 'cochains of degree ', 'cohomology-lemma-alternating-cech-trivial'),
+        },
+    },
     'properties': {
         'sha256:0938d65d06446e63aa9c31bcb44c6334b7eeb209e4c9eaf7b9e05efb45c64bd8': {
             1: ('symbol', 'text', 'Proj', 'properties-lemma-ample-finite-set-in-affine'),
@@ -1325,6 +1489,34 @@ SOURCE_FRAMES = {
 }
 
 TRANSLATED_ROLES = {
+    'sha256:01dc6c282bf50fd09cf86043ed513706a1e00b8379a50370a3a84a9a1af94c8e': ((4, 'plain'), (9, 'plain')),
+    'sha256:02f19832efd78f8cf8782a97559a1291b907b6653b70bed9c50b384a1142c66b': ((52, 'plain'),),
+    'sha256:04617932cd3a86a426210cb115737dcc3d43571884d18432cacd9e95184d55a8': ((54, 'plain'), (68, 'plain'), (76, 'plain'), (82, 'plain'), (123, 'plain')),
+    'sha256:14efd108c954d5ec1ee871b7dbc5caed5959f7773e0c381eef8873d9c29ad355': ((30, 'plain'),),
+    'sha256:2de7e53bbcd69598ced5997bfb3bbb09c471aa3f1543a643d1fbac2e3735dbe9': ((87, 'reference'), (127, 'plain')),
+    'sha256:31e03eac8f93a8142f5c7827f7e065c1e3b0db62b82d7ab1bcd88484ffe06ef6': ((63, 'plain'),),
+    'sha256:3a45e3993fecd392e3917c1d4a24c22e7fe6d1796ad53eb161e1eadd4d6a2cf3': ((33, 'plain'),),
+    'sha256:3ed72ee81a5dbe031c1fdd59bec85cbb785a83f94d44c2c4e51e2683fd6a1f03': ((36, 'plain'),),
+    'sha256:489f166ec4ec91a2d2c5fc8bbd004724b27dcd9f35bf93602e2bee090e7cd21c': ((17, 'plain'), (28, 'plain')),
+    'sha256:4bbf20c619aadf912de59faec09c1084c8331b22d85d23c77eadd3d87696bcd5': ((39, 'reference'),),
+    'sha256:58f76ee0a64efe2f0f1c0878449cfdd5592df8df1036c462a375c0ea951e680d': ((12, 'plain'), (19, 'plain'), (28, 'plain'), (35, 'plain')),
+    'sha256:613a3133bf4045a4ee4e6eecca0031c02eb292f517013f6ec5c8da21a9c31b1a': ((56, 'plain'),),
+    'sha256:62ec4de8f3113916604d7d7bc3e4fded34a195730794fe9f6ef132221525139f': ((18, 'plain'), (77, 'plain')),
+    'sha256:689c847b667c1ad5182d29a09b16066d36131d59423468b602410cb38fcb1f91': ((63, 'plain'),),
+    'sha256:741d057c913b6138494131e15fb35b058c671358d1d6da2489df3610bcd21af9': ((3, 'plain'), (27, 'plain')),
+    'sha256:786be310d82e384bba9bcba5279d531db018aef622eebe425066dcabfb813a56': ((14, 'plain'),),
+    'sha256:8681902a245afb65c25638d0ff73d9aaffdf0f2c17222cccd1be9b2ec585d930': ((31, 'plain'),),
+    'sha256:8aded91c88ec46b5a880f131a8d206f7906eb80e05fd3d7c0b493079a65af33d': ((14, 'plain'),),
+    'sha256:999a286a6a71b925468017dd5cc317c376722eaf74a0cb1e445d76b509b7722b': ((43, 'plain'),),
+    'sha256:a815b424db45bc130055fb0c6b230ec40e158048b105aef182b42c290db3d35e': ((36, 'plain'),),
+    'sha256:b766bd11a4732b7031d0fd3d51e5cbe15dbb14a3d811723ab7483b100796b080': ((31, 'plain'),),
+    'sha256:bafb191d7ade07349a36bee7f595448ab8264e15ac08fbecf3fbe1a32bfefd34': ((22, 'plain'), (44, 'plain'), (51, 'plain'), (63, 'plain')),
+    'sha256:bb58f80561067b041573b60b5ce9f6ff1b3e4d897a495f23615b818183d675e5': ((36, 'plain'),),
+    'sha256:ce9b6994a8e10aad05845b818c16e0105093220a1a8e076ea87d3f033a22ccdb': ((45, 'plain'),),
+    'sha256:d75a72ad160f3e44764c9b66736e317eba02a761386faf6c0d63732ce3ec0f94': ((43, 'plain'), (53, 'plain')),
+    'sha256:ec66ac0e73a58462cc2e5ee3e2861bcb56be3c6ada1a968ab1bdf92fe0b40c04': ((9, 'plain'),),
+    'sha256:f031ebe1140ea1f42872237617172358a219c1885965bb6bcd59cd2f2b99646f': ((14, 'plain'), (37, 'plain'), (64, 'plain')),
+    'sha256:f195ffa9e0532bfcb1dcb42ed15319ed4f73fb3c3f5d924d9d98cfb840527a09': ((42, 'plain'),),
     'sha256:00cec05f87759b61bc437fb80582dedcabdb7fe0f045d4b1aa5e90b5afd98b19': ((3, 'plain'), (6, 'plain'), (9, 'plain')),
     'sha256:28eed0abc7e49428134d87035255b83a079cb569d3dc2b5480ebd77bc36cb6e7': ((27, 'plain'),),
     'sha256:3502ea4bd3e2cef0ab18900241a56c0a7a445f7a0d16300f6f8cfc86c8e85554': ((5, 'plain'), (10, 'plain'), (14, 'plain'), (22, 'plain'), (27, 'plain')),
@@ -1420,6 +1612,35 @@ TRANSLATED_ROLES = {
 }
 
 SOURCE_WITNESSES = {
+    'cohomology': {
+        ('plain', 'text', ' and '): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' for some '): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' if '): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' if not'): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' in any case.'): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' is a finite free '): ('cohomology-lemma-perfect-max-open-coh-loc-free', 'lemma', 1),
+        ('plain', 'text', ' open'): ('cohomology-section-cohomology-LC', 'section', 1),
+        ('plain', 'text', ' such that '): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', ' viewed as a sheaf on '): ('cohomology-section-cohomology-support', 'section', 1),
+        ('plain', 'text', ' viewed as an '): ('cohomology-section-cohomology-support-bis', 'section', 1),
+        ('plain', 'text', ' with '): ('cohomology-section-glueing-complexes', 'section', 1),
+        ('plain', 'text', '-module for all '): ('cohomology-lemma-perfect-max-open-coh-loc-free', 'lemma', 1),
+        ('plain', 'text', '-module on '): ('cohomology-section-cohomology-support-bis', 'section', 1),
+        ('plain', 'text', '-modules'): ('cohomology-section-eta', 'section', 1),
+        ('plain', 'text', '-torsion free '): ('cohomology-section-eta', 'section', 1),
+        ('plain', 'text', '-torsors'): ('cohomology-section-invertible-sheaves', 'section', 1),
+        ('plain', 'text', 'cochains of degree '): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', 'else'): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', 'else.'): ('cohomology-section-cech-functor', 'section', 1),
+        ('plain', 'text', 'if'): ('cohomology-section-alternating-cech', 'section', 1),
+        ('plain', 'text', 'invertible sheaves on '): ('cohomology-section-invertible-sheaves', 'section', 1),
+        ('plain', 'text', 'is represented by'): ('cohomology-section-Leray', 'section', 1),
+        ('plain', 'text', 'naive cup product'): ('cohomology-lemma-cup-compatible-with-naive', 'lemma', 1),
+        ('plain', 'text', 'restriction'): ('cohomology-lemma-before-Leray', 'lemma', 1),
+        ('plain', 'text', 'with'): ('cohomology-section-cech-cohomology-of-complexes', 'section', 1),
+        ('reference', 'text', 'Lemma \\ref{lemma-cech-cohomology}'): ('cohomology-section-refinements-cech', 'section', 1),
+        ('reference', 'text', 'Remark \\ref{remark-cup-product}'): ('cohomology-lemma-cup-compatible-with-naive', 'lemma', 1),
+    },
     'properties': {
         ('plain', 'text', ' generated by '): ('properties-section-gabber', 'section', 1),
         ('plain', 'text', ' is contained in '): ('properties-section-sections-with-support-in-closed', 'section', 1),
